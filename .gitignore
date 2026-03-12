@@ -1,0 +1,13 @@
+node_modules/
+npm-debug.log*
+.tmp/
+public/
+docs/.vercel/
+artifacts/demo/*.zip
+artifacts/demo/studyflow-agent-demo.mp4
+AGENTS.md
+*_TASK.md
+*_ACCEPTANCE.json
+*_BRIEF.md
+*_DELIVERABLES.json
+hackathon.json
