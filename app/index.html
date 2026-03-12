@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0e2235">
+    <meta
+      name="description"
+      content="StudyFlow Agent turns messy student goals, deadlines, class notes, and blockers into an adaptive weekly plan."
+    >
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>StudyFlow Agent</title>
+  </head>
+  <body>
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+    <div class="ambient ambient-bottom"></div>
+
+    <main class="app-shell">
+      <header class="masthead panel">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">SF</div>
+          <div>
+            <p class="eyebrow">StudyFlow Agent</p>
+            <p class="masthead-copy">Local-first weekly control for overloaded student schedules.</p>
+          </div>
+        </div>
+        <div class="masthead-badges" aria-label="Product capabilities">
+          <span>Offline ready</span>
+          <span>Local-first</span>
+          <span>Agent briefs</span>
+        </div>
+      </header>
+
+      <section class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Agentic planning for real student weeks</p>
+          <h1>StudyFlow Agent</h1>
+          <p class="hero-text">
+            Turn messy goals, deadlines, class notes, and blockers into an adaptive weekly plan, accountability check-ins, and agent-ready action briefs.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-button" id="generateButton" type="button">Build weekly plan</button>
+            <button class="secondary-button" id="demoButton" type="button">Load demo workspace</button>
+          </div>
+
+          <div class="hero-feature-grid" aria-label="StudyFlow Agent capabilities">
+            <article class="signal-card">
+              <p>Deadline shield</p>
+              <strong>Detects the work that can wreck the week and pulls it forward.</strong>
+            </article>
+            <article class="signal-card">
+              <p>Accountability</p>
+              <strong>Creates check-ins that keep study intentions from becoming vague guilt.</strong>
+            </article>
+            <article class="signal-card">
+              <p>Action briefs</p>
+              <strong>Packages the next important work into prompts an AI study copilot can run.</strong>
+            </article>
+            <article class="signal-card">
+              <p>Persistence</p>
+              <strong>Keeps everything in-browser so the plan survives weak Wi-Fi and late nights.</strong>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-rail">
+          <article class="hero-preview">
+            <div class="hero-preview-header">
+              <p class="kicker">Command view</p>
+              <span class="live-pill">Adaptive study map</span>
+            </div>
+            <strong id="heroHeadline"></strong>
+            <p id="heroSubline"></p>
+            <div class="hero-preview-strip" id="heroPreviewStrip"></div>
+          </article>
+
+          <div class="hero-meta-grid">
+            <div class="hero-stats" id="statsGrid" aria-label="Study metrics"></div>
+            <div class="deadline-rail" id="deadlineRail" aria-label="Deadline and accountability summary"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <section class="panel overview-panel">
+          <div class="section-heading">
+            <div>
+              <p class="kicker">Priority spread</p>
+              <h2>Pressure map</h2>
+            </div>
+          </div>
+          <div class="priority-bands" id="priorityBands" aria-label="Priority distribution"></div>
+        </section>
+
+        <section class="panel overview-panel">
+          <div class="section-heading">
+            <div>
+              <p class="kicker">Top three moves</p>
+              <h2>Focus stack</h2>
+            </div>
+          </div>
+          <div class="spotlight-list" id="spotlightList" aria-label="Task spotlight"></div>
+        </section>
+
+        <section class="panel overview-panel">
+          <div class="section-heading">
+            <div>
+              <p class="kicker">Category mix</p>
+              <h2>Load balance</h2>
+            </div>
+          </div>
+          <div class="category-bars" id="categoryBars" aria-label="Category distribution"></div>
+        </section>
+      </section>
+
+      <section class="workspace-grid">
+        <section class="panel composer-panel">
+          <div class="section-heading">
+            <div>
+              <p class="kicker">Messy intake</p>
+              <h2>Planner</h2>
+            </div>
+            <button class="ghost-button" id="resetButton" type="button">Reset</button>
+          </div>
+
+          <div class="meta-grid">
+            <label class="field">
+              <span>Workspace</span>
+              <input id="workspaceName" type="text" maxlength="60">
+            </label>
+
+            <label class="field">
+              <span>Weekly outcome</span>
+              <input id="objectiveInput" type="text" maxlength="120">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Goals, notes, deadlines, and blockers</span>
+            <textarea
+              id="sourceInput"
+              rows="12"
+              spellcheck="true"
+              placeholder="Paste assignment notes, class chaos, study targets, deadlines, and anything that is making the week noisy."
+            ></textarea>
+          </label>
+
+          <div class="composer-footer">
+            <p class="helper-text">
+              Drop in the chaos. StudyFlow Agent turns it into a week you can actually run.
+            </p>
+            <p class="status-line" id="statusLine"></p>
+          </div>
+        </section>
+
+        <aside class="summary-stack">
+          <section class="panel summary-panel">
+            <div class="section-heading">
+              <div>
+                <p class="kicker">Planning pulse</p>
+                <h2>Signal board</h2>
+              </div>
+            </div>
+            <div class="insight-stack" id="insightCards"></div>
+          </section>
+
+          <section class="panel checkin-panel">
+            <div class="section-heading">
+              <div>
+                <p class="kicker">Accountability</p>
+                <h2>Check-ins</h2>
+              </div>
+            </div>
+            <div class="checkin-list" id="checkInList" aria-label="Accountability check-ins"></div>
+          </section>
+
+          <section class="panel brief-panel">
+            <div class="brief-header">
+              <div>
+                <p class="kicker">Export</p>
+                <h3>Agent brief</h3>
+              </div>
+              <div class="brief-actions">
+                <button class="ghost-button" id="copyBriefButton" type="button">Copy</button>
+                <button class="secondary-button" id="downloadBriefButton" type="button">Download</button>
+              </div>
+            </div>
+            <textarea id="briefPreview" rows="16" readonly aria-label="StudyFlow Agent brief preview"></textarea>
+          </section>
+        </aside>
+      </section>
+
+      <section class="board-grid">
+        <section class="panel board-panel">
+          <div class="section-heading">
+            <div>
+              <p class="kicker">Execution board</p>
+              <h2>Board</h2>
+            </div>
+            <p class="helper-text">Drag on desktop or change the stage on each card.</p>
+          </div>
+
+          <div class="board-columns" id="boardColumns" aria-label="Kanban board"></div>
+        </section>
+
+        <section class="panel roadmap-panel">
+          <div class="section-heading">
+            <div>
+              <p class="kicker">Weekly roadmap</p>
+              <h2>Week view</h2>
+            </div>
+          </div>
+
+          <div class="roadmap-grid" id="roadmapGrid" aria-label="Weekly study roadmap"></div>
+        </section>
+      </section>
+
+      <section class="panel brief-grid-panel">
+        <div class="section-heading">
+          <div>
+            <p class="kicker">Hand off to an AI</p>
+            <h2>Agent-ready action briefs</h2>
+          </div>
+        </div>
+        <div class="agent-brief-list" id="agentBriefList" aria-label="Agent-ready action briefs"></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
