@@ -9,7 +9,7 @@
     "localStorage",
     "Service Worker"
   ],
-  "repoUrl": "",
+  "repoUrl": "https://github.com/rishabhcli/studyflow-agent-student-life",
   "demoUrl": "",
   "videoHost": "",
   "videoVisibility": "unlisted",
@@ -17,7 +17,8 @@
   "deploymentCheckedAt": "",
   "tryItOutUrl": "",
   "customAnswers": {
-    "positioning": "StudyFlow Agent is built for students who already have the raw material for planning but not the time or energy to reorganize it manually. It keeps the architecture static and local-first while still producing an agent-style weekly plan and a reusable action brief."
+    "positioning": "StudyFlow Agent is built for students who already have the raw material for planning but not the time or energy to reorganize it manually. It keeps the architecture static and local-first while still producing an agent-style weekly plan and a reusable action brief.",
+    "Code Repository": "https://github.com/rishabhcli/studyflow-agent-student-life"
   },
   "readyToSubmit": false,
   "submissionUrl": ""
