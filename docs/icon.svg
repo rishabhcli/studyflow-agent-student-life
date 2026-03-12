@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="StudyFlow Agent">
+  <defs>
+    <linearGradient id="bg" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#08111b" />
+      <stop offset="52%" stop-color="#0d2a3f" />
+      <stop offset="100%" stop-color="#f56a34" />
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5c14f" />
+      <stop offset="100%" stop-color="#9de7c2" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)" />
+  <path d="M28 87V42c0-6 4-10 10-10h23c7 0 12 2 17 7l6 6c5 5 10 7 17 7h1v35c0 6-4 10-10 10H38c-6 0-10-4-10-10z" fill="rgba(255,255,255,0.1)" />
+  <path d="M39 31h21c8 0 15 3 21 9l5 5c3 3 7 5 12 5v37c0 5-4 9-9 9H39c-5 0-9-4-9-9V40c0-5 4-9 9-9z" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.24)" />
+  <path d="M44 48h40M44 61h26M44 74h30" stroke="#eef7ff" stroke-linecap="round" stroke-width="6" opacity="0.92" />
+  <path d="M78 30v16c0 6 4 10 10 10h16" fill="none" stroke="url(#ring)" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" />
+  <circle cx="90" cy="82" r="15" fill="#08111b" stroke="url(#ring)" stroke-width="6" />
+  <path d="M84 82l4 4 8-10" fill="none" stroke="#eef7ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" />
+</svg>
