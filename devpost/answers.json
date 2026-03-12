@@ -1,0 +1,24 @@
+{
+  "title": "StudyFlow Agent",
+  "tagline": "A local-first planner that turns messy student goals, deadlines, class notes, and blockers into adaptive weekly plans, accountability check-ins, and agent-ready action briefs.",
+  "track": "General",
+  "builtWith": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "localStorage",
+    "Service Worker"
+  ],
+  "repoUrl": "",
+  "demoUrl": "",
+  "videoHost": "",
+  "videoVisibility": "unlisted",
+  "deploymentUrl": "",
+  "deploymentCheckedAt": "",
+  "tryItOutUrl": "",
+  "customAnswers": {
+    "positioning": "StudyFlow Agent is built for students who already have the raw material for planning but not the time or energy to reorganize it manually. It keeps the architecture static and local-first while still producing an agent-style weekly plan and a reusable action brief."
+  },
+  "readyToSubmit": false,
+  "submissionUrl": ""
+}
